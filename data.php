@@ -5,7 +5,6 @@ $sql = "SELECT id, no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat
 $hasil = mysqli_query($koneksi, $sql);
 $jumlah = mysqli_num_rows($hasil);
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +13,7 @@ $jumlah = mysqli_num_rows($hasil);
     <title>Document</title>
 </head>
 <body>
-    <table>
+    <table border="1">
         <tr>
             <th>No</th>
             <th>Nomor Anggota</th>
@@ -34,9 +33,12 @@ $jumlah = mysqli_num_rows($hasil);
             <td><?php echo htmlspecialchars($baris["no_hp"]); ?></td>
             <td><?php echo htmlspecialchars($baris["jenis_anggota"]); ?></td>
             <td><?php echo htmlspecialchars($baris["alamat"]); ?></td>
+
             <td>
-                <a href="detail.php?id=<?php echo (int) $baris["id"]; ?>">Detail</a>
-                <form class="inline" action="hapus.php" method="post" 
+                <a href="detail_anggota.php?id=<?php echo (int) $baris["id"]; ?>">
+                    Detail
+                </a>
+                <form class="inline" action="hapus_anggota.php" method="post" 
                 onsubmit="return confirm('Yakin ingin menghapus data ini?'); ">
                 <input type="hidden" name="id" value="<?php echo (int) $baris ["id"]; ?>">
                 <button type="submit">Hapus</button>
@@ -45,6 +47,6 @@ $jumlah = mysqli_num_rows($hasil);
         </tr>
         <?php } ?>
     </table>
+    <a href="form_anggota.php">Kembali ke formulir</a>
 </body>
 </html>
-

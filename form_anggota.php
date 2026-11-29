@@ -1,5 +1,4 @@
 <?php
-// form_anggota.php - Form pendaftaran anggota perpustakaan
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 ?>
 <!DOCTYPE html>
@@ -11,14 +10,14 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     body { font-family: Arial, sans-serif; margin: 40px; }
     h1 { color: #1f3864; }
     label { display: block; margin-top: 12px; font-weight: bold; }
-    input[type="text"], select, textarea { width: 320px; padding: 6px; }
-    button { margin-top: 16px; padding: 8px 20px; }
-    .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; padding: 10px; width: 320px; }
+    input[type="text"], select, textarea { width: 350px; padding: 6px; margin-top: 4px; }
+    button { margin-top: 16px; padding: 8px 20px; background: #1f3864; color: white; border: none; cursor: pointer; }
+    button:hover { background: #15294a; }
+    .sukses { background: #e6f4ea; border-left: 5px solid #2e7d32; padding: 10px; width: 350px; }
 </style>
 </head>
 <body>
 <h1>Pendaftaran Anggota Perpustakaan</h1>
-
 <?php if ($status === "sukses") { ?>
     <p class="sukses">Data anggota berhasil disimpan.</p>
 <?php } ?>
